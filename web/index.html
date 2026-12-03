@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick a distraction, choose a better break, and build a day plan around the time you actually have.">
+  <title>Cheap Dopamine · Build a better routine</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#home"><img src="/assets/icon.svg" width="36" height="36" alt=""> Cheap Dopamine</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#habits" data-nav="planner">Planner</a>
+        <a href="#toolkit" data-nav="toolkit">Toolkit</a>
+      </nav>
+      <div class="account">
+        <span id="session">Guest mode</span>
+        <button id="google" type="button" class="secondary" hidden>Sign in with Google</button>
+        <button id="logout" type="button" class="secondary" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <details id="email-panel" hidden>
+      <summary>Sign in with email</summary>
+      <form id="email-form" method="post">
+        <label>Email <input type="email" name="email" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" minlength="6" maxlength="128" required></label>
+        <button id="email-submit" class="secondary" disabled>Sign in</button>
+        <button id="email-create" class="secondary" disabled>Create account</button>
+      </form>
+    </details>
+    <p id="account-status" role="status" class="message" hidden></p>
+
+    <section id="home" data-screen aria-labelledby="title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="title" tabindex="-1">Make room for <em>better habits.</em></h1>
+          <p>Pick one distraction you want to interrupt. Choose what to do instead, then build a schedule that fits around the rest of your day.</p>
+          <div class="actions">
+            <a class="button primary" href="#habits">Start my plan <span aria-hidden="true">↗</span></a>
+            <button type="button" class="hero-example" id="example" data-load-example>Load example</button>
+            <a class="button hero-example" id="resume" href="#plan" hidden>Open my plan</a>
+          </div>
+          <p class="hero-access">Start as a guest. Save only when you choose.</p>
+        </div>
+        <div class="hero-demo" aria-label="Example habit and schedule">
+          <div class="demo-title"><h2>A better study break</h2><span>Example</span></div>
+          <div class="demo-swap">
+            <div><small>Notice</small><strong>Scrolling between study sessions</strong></div>
+            <span class="demo-arrow" aria-hidden="true">↘</span>
+            <div><small>Try instead</small><strong>A 10-minute walk</strong></div>
+          </div>
+          <ol class="demo-timeline">
+            <li><time>14:00</time><span>Practise algorithms</span><small>Focus</small></li>
+            <li><time>14:35</time><span>Take a short walk</span><small>Break</small></li>
+            <li><time>15:00</time><span>Team check-in</span><small>Fixed</small></li>
+          </ol>
+        </div>
+      </div>
+      <div class="home-paths">
+        <article><span aria-hidden="true">↺</span><h2>Notice the pattern</h2><p>Name the distraction and pick a small action to try in its place.</p></article>
+        <article><span aria-hidden="true">◷</span><h2>Make time for it</h2><p>Fit focus blocks and breaks around your actual commitments.</p></article>
+        <article><span aria-hidden="true">✓</span><h2>Follow through</h2><p>Adjust your schedule and check off activities as you finish them.</p></article>
+      </div>
+      <a class="toolkit-link" href="#toolkit">Explore the habit toolkit <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="journey" data-screen aria-labelledby="journey-title" hidden>
+      <div class="page-heading">
+        <div><h1 id="journey-title">Plan your day</h1><p>Turn one small habit swap into something you can do today.</p></div>
+        <button type="button" class="secondary" data-load-example>Load example</button>
+      </div>
+      <nav aria-label="Planner steps">
+        <ol class="steps">
+          <li><a href="#habits" data-step-link="habits"><span>1</span> Habits</a></li>
+          <li><a href="#goals" data-step-link="goals"><span>2</span> Goals</a></li>
+          <li><a href="#time" data-step-link="time"><span>3</span> Your time</a></li>
+          <li><a href="#plan" data-step-link="plan"><span>4</span> Schedule</a></li>
+        </ol>
+      </nav>
+      <p class="message" id="guide-message" role="status" hidden></p>
+      <div class="workspace">
+        <form id="plan-form" method="post" novalidate>
+          <section class="panel stage" data-plan-step="habits" aria-labelledby="habits-heading" hidden>
+            <div class="panel-head"><h2 id="habits-heading" tabindex="-1">What pulls you away?</h2><p>Think of a moment when you reach for a quick distraction. Pick one to plan around, or write your own.</p></div>
+            <div class="habit-options" aria-label="Common distractions">
+              <button type="button" class="choice" data-habit="scroll" aria-pressed="false">Social scrolling</button>
+              <button type="button" class="choice" data-habit="video" aria-pressed="false">Watching videos</button>
+              <button type="button" class="choice" data-habit="game" aria-pressed="false">Gaming longer than planned</button>
+              <button type="button" class="choice" data-habit="checks" aria-pressed="false">Checking my phone</button>
+            </div>
+            <div class="notes"><label for="distraction">Your distraction <span>Optional</span></label><input id="distraction" maxlength="160" placeholder="For example, scrolling during study breaks"></div>
+            <div id="habit-swap" class="habit-swap" hidden>
+              <h3>Choose a small replacement</h3>
+              <p id="habit-prompt"></p>
+              <div id="swap-options" class="suggestions"></div>
+            </div>
+            <div class="actions stage-bottom"><button type="button" data-next="goals">Continue to goals <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section class="panel stage" data-plan-step="goals" aria-labelledby="goals-heading" hidden>
+            <div class="panel-head"><h2 id="goals-heading" tabindex="-1">What matters today?</h2><p>Give each activity a duration. Mark the ones you want the planner to prioritise as required.</p></div>
+            <div class="list-heading"><h3>Goals and habits</h3><button type="button" class="link-button" id="add-goal">+ Add goal</button></div>
+            <div id="goals"></div>
+            <div class="actions stage-bottom"><a class="button secondary" href="#habits">Back</a><button type="button" data-next="time">Continue to time <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section class="panel stage" data-plan-step="time" aria-labelledby="hours-heading" hidden>
+            <div class="panel-head"><h2 id="hours-heading" tabindex="-1">When are you available?</h2><p>Add the parts of your day you want to plan, then enter anything that has a fixed start and end.</p></div>
+            <div class="list-heading"><h3>Available hours</h3><button type="button" class="link-button" id="add-window">+ Add window</button></div>
+            <div id="windows"></div>
+            <div class="list-heading"><h3>Fixed commitments</h3><button type="button" class="link-button" id="add-commitment">+ Add commitment</button></div>
+            <div id="commitments"></div>
+            <div class="actions stage-bottom"><a class="button secondary" href="#goals">Back</a><button type="button" data-next="plan">Review my plan <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <div data-plan-step="plan" hidden>
+            <section class="panel stage" aria-labelledby="review-heading">
+              <div class="panel-head"><h2 id="review-heading" tabindex="-1">Build today’s schedule</h2><p>Build a day plan from your available hours, fixed commitments and goals.</p></div>
+              <div class="notes" id="ai-preferences" hidden>
+                <label for="preferences">Planning preferences <span>Optional · AI only</span></label>
+                <textarea id="preferences" maxlength="240" rows="2" placeholder="For example, keep demanding tasks together"></textarea>
+              </div>
+              <label id="ai-option" class="check" hidden><input type="checkbox" id="use-ai"> Let Groq suggest a schedule using this information</label>
+              <div class="actions"><button type="submit" id="generate" disabled>Build my schedule</button><a class="button secondary" href="#time">Edit availability</a></div>
+              <p id="plan-status" class="message" role="status"></p>
+            </section>
+            <section class="panel result" id="result" aria-labelledby="result-heading" aria-busy="false">
+              <div class="panel-head"><h2 id="result-heading">Your schedule</h2><p id="result-caption">Your plan will appear here after you set your hours and goals.</p></div>
+              <div id="completion" class="completion" hidden><span id="completion-label" role="status"></span><progress id="completion-progress" value="0" max="1" aria-label="Activities completed"></progress></div>
+              <ol id="timeline" class="timeline"></ol>
+              <p id="distraction-tip" class="tip" hidden></p>
+              <p id="schedule-note" class="message" role="status"></p>
+              <div id="schedule-actions" class="actions" hidden>
+                <button type="button" id="edit" class="secondary">Edit times</button>
+                <button type="button" id="validate" hidden>Validate edits</button>
+                <button type="button" id="save" class="secondary">Save on this device</button>
+                <button type="button" id="clear" class="link-button">Clear saved plan</button>
+              </div>
+            </section>
+          </div>
+        </form>
+        <aside class="day-summary panel" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Day at a glance</h2>
+          <dl><dt>Distraction</dt><dd id="summary-distraction">No distraction selected</dd><dt>Available time</dt><dd id="summary-time"></dd><dt>Fixed commitments</dt><dd id="summary-commitments"></dd></dl>
+          <h3>Goals</h3>
+          <ul id="summary-goals" class="summary-goals"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="toolkit" data-screen aria-labelledby="toolkit-heading" hidden>
+      <div class="page-heading"><div><h1 id="toolkit-heading" tabindex="-1">Habit toolkit</h1><p>Try a short reset or add one of these small actions to your next plan.</p></div></div>
+      <div class="toolkit-grid">
+        <section class="panel timer-card" aria-labelledby="timer-heading">
+          <div class="panel-head"><h2 id="timer-heading">Take a 60-second pause</h2><p>Put the distraction aside, take a breath, and pick the next action you want to take.</p></div>
+          <p class="timer-clock" role="timer" id="reset-clock">1:00</p>
+          <div class="actions"><button type="button" id="reset-toggle">Start pause</button><button type="button" class="secondary" id="reset-clear">Reset timer</button></div>
+          <p id="reset-status" class="message" role="status"></p>
+        </section>
+        <div class="kit-ideas">
+          <article class="panel"><h2>A break away from the screen</h2><p>Walk for ten minutes and leave your phone behind.</p><button type="button" class="secondary" data-tool-goal="walk">Add a short walk</button></article>
+          <article class="panel"><h2>Start smaller</h2><p>Clear one surface, refill your water, then return to your main task.</p><button type="button" class="secondary" data-tool-goal="reset">Add a five-minute reset</button></article>
+          <article class="panel"><h2>Make rest intentional</h2><p>Pick a time to unwind so the break has a clear place in your day.</p><button type="button" class="secondary" data-tool-goal="unwind">Add time to unwind</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Cheap Dopamine</span><a href="#home">Back to home</a></footer>
+</body>
+</html>

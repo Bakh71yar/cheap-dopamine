@@ -1,0 +1,370 @@
+{
+  "summary": {
+    "cases": 24,
+    "first_schema_valid": 16,
+    "first_constraint_valid": 4,
+    "first_overlap": 4,
+    "first_missing_required": 4,
+    "legacy_displayed": 16,
+    "legacy_displayed_with_violations": 12,
+    "final_valid": 24,
+    "provider_repaired": 8,
+    "validated_fallbacks": 12,
+    "deterministic_matches": 80,
+    "deterministic_trials": 80,
+    "rejected_input_fixtures": 2,
+    "asgi_guest_latency_ms": {
+      "samples": 25,
+      "p50": 0.834,
+      "p95": 0.918
+    }
+  },
+  "cases": [
+    {
+      "scenario": "student_with_classes",
+      "fixture": "clean",
+      "first_schema_valid": true,
+      "first_issues": [],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 1,
+      "warnings": []
+    },
+    {
+      "scenario": "student_with_classes",
+      "fixture": "overlap_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "overlap"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "student_with_classes",
+      "fixture": "missing_required_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "missing_required_goal"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "student_with_classes",
+      "fixture": "wrong_duration_repeated",
+      "first_schema_valid": true,
+      "first_issues": [
+        "wrong_duration"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "student_with_classes",
+      "fixture": "malformed_repeated",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "student_with_classes",
+      "fixture": "timeout",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 1,
+      "warnings": [
+        "provider_unavailable"
+      ]
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "clean",
+      "first_schema_valid": true,
+      "first_issues": [],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 1,
+      "warnings": []
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "overlap_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "overlap",
+        "changed_commitment"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "missing_required_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "missing_required_goal"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "wrong_duration_repeated",
+      "first_schema_valid": true,
+      "first_issues": [
+        "wrong_duration"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "malformed_repeated",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "split_shift",
+      "fixture": "timeout",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 1,
+      "warnings": [
+        "provider_unavailable"
+      ]
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "clean",
+      "first_schema_valid": true,
+      "first_issues": [],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 1,
+      "warnings": []
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "overlap_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "overlap",
+        "changed_commitment"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "missing_required_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "missing_required_goal"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "wrong_duration_repeated",
+      "first_schema_valid": true,
+      "first_issues": [
+        "wrong_duration"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "malformed_repeated",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "tight_day",
+      "fixture": "timeout",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 1,
+      "warnings": [
+        "provider_unavailable"
+      ]
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "clean",
+      "first_schema_valid": true,
+      "first_issues": [],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 1,
+      "warnings": []
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "overlap_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "overlap"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "missing_required_then_repair",
+      "first_schema_valid": true,
+      "first_issues": [
+        "missing_required_goal"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "ai",
+      "attempts": 2,
+      "warnings": [
+        "provider_repaired"
+      ]
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "wrong_duration_repeated",
+      "first_schema_valid": true,
+      "first_issues": [
+        "wrong_duration"
+      ],
+      "legacy_accepted": true,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "malformed_repeated",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 2,
+      "warnings": [
+        "provider_output_rejected"
+      ]
+    },
+    {
+      "scenario": "soft_preferences",
+      "fixture": "timeout",
+      "first_schema_valid": false,
+      "first_issues": [
+        "no_schedule"
+      ],
+      "legacy_accepted": false,
+      "final_issues": [],
+      "source": "fallback",
+      "attempts": 1,
+      "warnings": [
+        "provider_unavailable"
+      ]
+    }
+  ]
+}

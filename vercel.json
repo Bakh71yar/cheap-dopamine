@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app/main.py": { "includeFiles": "web/**", "excludeFiles": "{docs,evaluation,tests}/**" }
+  },
+  "git": { "deploymentEnabled": false }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cheap-dopamine-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/storage.test.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
